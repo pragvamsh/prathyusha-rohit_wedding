@@ -87,117 +87,121 @@ function EventCard({ event, idx }) {
   const imgSrc = event.image ? weddingImages[event.image] : null;
   const even = idx % 2 === 0;
 
-  // mehendhi_sangeet.jpg and haldi.jpg are 900×1200 portrait (3:4).
-  // On mobile they must show completely — no fixed height crop.
-  const isPortraitPhoto = event.id === 'mehendi_sangeet' || event.id === 'haldi';
+  // All events use the same 3:4 aspect-ratio container on mobile.
+  // This matches the natural size of the portrait Mehendi & Haldi photos
+  // and gives Wedding/Reception the same generous height on mobile.
+  // On desktop the grid is 2-col side-by-side so we use a fixed min-height instead.
+
+  // Per-event objectPosition to focus on the most important part of the image
+  const objPos = {
+    mehendi_sangeet: 'center top',
+    haldi:           'center top',
+    wedding:         'center center',
+    reception:       'center center',
+  }[event.id] || 'center center';
 
   return (
     <div
-      className="relative transition-shadow duration-400 hover:shadow-2xl"
+      className="relative transition-shadow duration-400 hover:shadow-2xl overflow-hidden"
       style={{
         background: event.bg,
         border: `1px solid ${event.accentBorder}`,
         boxShadow: `0 8px 40px rgba(0,0,0,0.07)`,
-        overflow: 'visible',   /* allow mobile image pane to expand naturally */
       }}
     >
       {/* Top colour bar */}
-      <div style={{ height:4, background:`linear-gradient(to right,${event.accent},${event.accent === '#6B1B2A' ? '#C9A84C' : event.accent},transparent)` }}/>
+      <div style={{ height: 4, background: `linear-gradient(to right,${event.accent},${event.accent === '#6B1B2A' ? '#C9A84C' : event.accent},transparent)` }} />
 
       <div className={`grid md:grid-cols-2 ${even ? '' : 'md:[direction:rtl]'}`}>
-        {/* Image pane */}
-        <div
-          className={`${even ? '' : 'md:[direction:ltr]'}`}
-          style={{
-            /* Mobile portrait photos: no fixed height, natural aspect ratio */
-            /* Mobile landscape / desktop: fixed height for the side-by-side card */
-            position: 'relative',
-            overflow: 'hidden',
-            /* On mobile: portrait photos get auto height; others get 224px */
-            minHeight: isPortraitPhoto ? 0 : 224,
-          }}
-        >
-          {imgSrc && !imgErr ? (
-            isPortraitPhoto ? (
-              <>
-                {/* ── MOBILE: show full portrait image, no cropping ── */}
-                <img
-                  src={imgSrc} alt={event.title}
-                  className="md:hidden"
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    height: 'auto',       /* natural height — full 3:4 photo */
-                    objectFit: 'contain',
-                  }}
-                  onError={()=>setImgErr(true)}
-                />
-                {/* ── DESKTOP: cover the fixed-height side panel ── */}
-                <img
-                  src={imgSrc} alt={event.title}
-                  className="hidden md:block"
-                  style={{
-                    position: 'absolute', inset: 0,
-                    width: '100%', height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center top',
-                  }}
-                  onError={()=>setImgErr(true)}
-                />
-              </>
-            ) : (
+        {/* ── Image pane ── */}
+        <div className={`${even ? '' : 'md:[direction:ltr]'}`}>
+
+          {/* MOBILE: unified 3:4 aspect-ratio box — same size for every event */}
+          <div
+            className="md:hidden relative w-full"
+            style={{ aspectRatio: '3/4', overflow: 'hidden' }}
+          >
+            {imgSrc && !imgErr ? (
               <img
                 src={imgSrc} alt={event.title}
                 style={{
                   position: 'absolute', inset: 0,
                   width: '100%', height: '100%',
                   objectFit: 'cover',
-                  objectPosition: 'center center',
-                  minHeight: 224,
+                  objectPosition: objPos,
                 }}
-                onError={()=>setImgErr(true)}
+                onError={() => setImgErr(true)}
               />
-            )
-          ) : (
+            ) : (
+              <div style={{
+                position: 'absolute', inset: 0,
+                background: `linear-gradient(135deg,${event.accent}22,${event.accent}44)`,
+                display: 'flex', flexDirection: 'column',
+                alignItems: 'center', justifyContent: 'center', gap: 12,
+              }}>
+                <span style={{ fontSize: '4rem' }}>{event.imageFallback}</span>
+                <p style={{ color: event.accent, fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontFamily: "'Lato',sans-serif" }}>
+                  {event.title}
+                </p>
+              </div>
+            )}
+            {/* Gradient blend */}
             <div style={{
-              width:'100%', minHeight:220,
-              background:`linear-gradient(135deg,${event.accent}22,${event.accent}44)`,
-              display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:12,
-            }}>
-              <span style={{ fontSize:'4rem' }}>{event.imageFallback}</span>
-              <p style={{ color:event.accent, fontSize:'0.75rem', letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:"'Lato',sans-serif" }}>
-                {event.title}
-              </p>
+              position: 'absolute', inset: 0,
+              background: 'linear-gradient(to bottom, transparent 55%, rgba(255,249,240,0.75) 100%)',
+              pointerEvents: 'none',
+            }} />
+            {/* Title overlay */}
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+              <span className="font-script" style={{ color: 'white', fontSize: '2.2rem', textShadow: '0 2px 12px rgba(0,0,0,0.6)' }}>
+                {event.subtitle}
+              </span>
             </div>
-          )}
+          </div>
 
-          {/* gradient blend — desktop only for portrait photos so it doesn't cover the full image on mobile */}
-          {isPortraitPhoto ? (
-            <div
-              className="hidden md:block"
-              style={{
-                position:'absolute', inset:0,
-                background: even
-                  ? 'linear-gradient(to right,transparent 60%,rgba(255,249,240,0.7) 100%)'
-                  : 'linear-gradient(to left,transparent 60%,rgba(255,249,240,0.7) 100%)',
-                pointerEvents: 'none',
-              }}
-            />
-          ) : (
+          {/* DESKTOP: fixed-height side panel (unchanged) */}
+          <div
+            className="hidden md:block relative"
+            style={{ minHeight: 300, height: '100%' }}
+          >
+            {imgSrc && !imgErr ? (
+              <img
+                src={imgSrc} alt={event.title}
+                style={{
+                  position: 'absolute', inset: 0,
+                  width: '100%', height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: objPos,
+                }}
+                onError={() => setImgErr(true)}
+              />
+            ) : (
+              <div style={{
+                width: '100%', height: '100%', minHeight: 300,
+                background: `linear-gradient(135deg,${event.accent}22,${event.accent}44)`,
+                display: 'flex', flexDirection: 'column',
+                alignItems: 'center', justifyContent: 'center', gap: 12,
+              }}>
+                <span style={{ fontSize: '4rem' }}>{event.imageFallback}</span>
+                <p style={{ color: event.accent, fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontFamily: "'Lato',sans-serif" }}>
+                  {event.title}
+                </p>
+              </div>
+            )}
+            {/* Gradient blend */}
             <div style={{
-              position:'absolute', inset:0,
+              position: 'absolute', inset: 0,
               background: even
                 ? 'linear-gradient(to right,transparent 60%,rgba(255,249,240,0.7) 100%)'
                 : 'linear-gradient(to left,transparent 60%,rgba(255,249,240,0.7) 100%)',
               pointerEvents: 'none',
-            }}/>
-          )}
-
-          {/* Overlay title */}
-          <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', pointerEvents:'none' }}>
-            <span className="font-script" style={{ color:'white', fontSize:'2.2rem', textShadow:'0 2px 12px rgba(0,0,0,0.5)' }}>
-              {event.subtitle}
-            </span>
+            }} />
+            {/* Title overlay */}
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+              <span className="font-script" style={{ color: 'white', fontSize: '2.2rem', textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}>
+                {event.subtitle}
+              </span>
+            </div>
           </div>
         </div>
 

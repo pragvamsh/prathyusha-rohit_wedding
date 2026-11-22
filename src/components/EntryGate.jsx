@@ -146,7 +146,7 @@ function PetalRain() {
 }
 
 /* ─── ENTRY GATE ─────────────────────────────────────────────── */
-export default function EntryGate({ onEnter }) {
+export default function EntryGate({ onEnter, onMusicStart }) {
   const [phase, setPhase]   = useState('idle');   // idle → glowing → opening → done
   const [nameIn, setNameIn] = useState(false);
   const [detIn,  setDetIn]  = useState(false);
@@ -160,6 +160,11 @@ export default function EntryGate({ onEnter }) {
 
   const handleOpen = () => {
     if (phase !== 'idle') return;
+
+    // ── Start music SYNCHRONOUSLY here — still inside the click gesture ──
+    // Browser gesture window is valid right now; setTimeout would lose it.
+    if (onMusicStart) onMusicStart();
+
     setPhase('glowing');
     setTimeout(() => setPhase('opening'), 380);
     setTimeout(() => onEnter(), 1750);
