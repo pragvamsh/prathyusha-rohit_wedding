@@ -35,6 +35,10 @@ const weddingImages = {
   bridePortrait: "/images/bride-portrait.jpg",
   groomPortrait: "/images/groom-portrait.jpg",
 
+  // Rohit's ceremony photos
+  rohitPellikodukuBackground: "/images/rohit-pellikoduku.jpg",
+  rohitHaldiBackground:       null,   // drop rohit-haldi.jpg in public/images/ to activate
+
   // ── EVENTS — Hindu Wedding Ceremonies ─────────────────────
   // Mehendi & Sangeet (combined): local photo
   mehendiSangeetBackground: "/images/mehendhi_sangeet.jpg",
