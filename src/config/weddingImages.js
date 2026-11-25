@@ -37,7 +37,7 @@ const weddingImages = {
 
   // Rohit's ceremony photos
   rohitPellikodukuBackground: "/images/rohit-pellikoduku.jpg",
-  rohitHaldiBackground:       null,   // drop rohit-haldi.jpg in public/images/ to activate
+  rohitHaldiBackground:       "/images/rohit-haldi.jpg",
 
   // ── EVENTS — Hindu Wedding Ceremonies ─────────────────────
   // Mehendi & Sangeet (combined): local photo
@@ -59,17 +59,17 @@ const weddingImages = {
   coupleGallery4: "/images/couple-4.jpg",
   coupleGallery5: "/images/couple-5.jpg",
 
-  brideGallery1:  "/images/bride-1.jpg",
-  brideGallery2:  "/images/bride-2.jpg",
+  brideGallery1: "/images/bride-1.jpg",
+  brideGallery2: "/images/bride-2.jpg",
 
-  groomGallery1:  "/images/groom-1.jpg",
-  groomGallery2:  "/images/groom-2.jpg",
+  groomGallery1: "/images/groom-1.jpg",
+  groomGallery2: "/images/groom-2.jpg",
 
   brideFamilyPhoto: "/images/bride-family.jpg",
   groomFamilyPhoto: "/images/groom-family.jpg",
 
   // Ceremony photos in gallery
-  haldiGallery:          "/images/haldi.jpg",
+  haldiGallery: "/images/haldi.jpg",
   mehendiSangeetGallery: "/images/mehendhi_sangeet.jpg",
 
   // ── THANK YOU / FOOTER ─────────────────────────────────────

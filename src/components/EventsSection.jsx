@@ -138,7 +138,7 @@ const MAIN_EVENTS = [
 /* ─────────────────────────────────────────────────────────────
    EVENT CARD — used for both slider and main vertical cards
 ───────────────────────────────────────────────────────────── */
-function EventCard({ event, even = true }) {
+function EventCard({ event, even = true, hideOverlay = false }) {
   const [imgErr, setImgErr] = React.useState(false);
   const imgSrc = event.image ? weddingImages[event.image] : null;
 
@@ -178,13 +178,15 @@ function EventCard({ event, even = true }) {
                 <p style={{ color: event.accent, fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontFamily: "'Lato',sans-serif" }}>{event.title}</p>
               </div>
             )}
-            {/* Script title overlay */}
-            <div style={{
-              position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
-              background: 'linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.25) 100%)'
-            }}>
-              <span className="font-script" style={{ color: 'white', fontSize: '2.4rem', textShadow: '0 2px 16px rgba(0,0,0,0.7)' }}>{event.subtitle}</span>
-            </div>
+            {/* Script title overlay — only for main cards, not carousel */}
+            {!hideOverlay && (
+              <div style={{
+                position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
+                background: 'linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.25) 100%)'
+              }}>
+                <span className="font-script" style={{ color: 'white', fontSize: '2.4rem', textShadow: '0 2px 16px rgba(0,0,0,0.7)' }}>{event.subtitle}</span>
+              </div>
+            )}
           </div>
 
           {/* Desktop image — fixed height side panel */}
@@ -209,9 +211,11 @@ function EventCard({ event, even = true }) {
                 ? 'linear-gradient(to right,transparent 60%,rgba(255,249,240,0.7) 100%)'
                 : 'linear-gradient(to left,transparent 60%,rgba(255,249,240,0.7) 100%)',
             }} />
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-              <span className="font-script" style={{ color: 'white', fontSize: '2.2rem', textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}>{event.subtitle}</span>
-            </div>
+            {!hideOverlay && (
+              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+                <span className="font-script" style={{ color: 'white', fontSize: '2.2rem', textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}>{event.subtitle}</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -344,7 +348,7 @@ function CeremonyCarousel({ events }) {
               padding: '0 24px',             // restore the visual padding inside each card
             }}
           >
-            <EventCard event={event} even={true} />
+            <EventCard event={event} even={true} hideOverlay={true} />
           </div>
         ))}
       </div>
@@ -431,7 +435,7 @@ export default function EventsSection() {
           </p>
         </div>
 
-        <div style={{ marginTop: '3rem', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+        <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
           {/* ── 1. Wedding & Reception — UNCHANGED vertical stack ── */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>

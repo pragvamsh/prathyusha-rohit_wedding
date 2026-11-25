@@ -378,6 +378,37 @@ export default function CoupleSection() {
             >
               Ex-Councillor
             </p>
+
+            {/* ── Rohit's parents ── */}
+            <div style={{
+              marginTop: 20,
+              paddingTop: 16,
+              borderTop: '1px solid rgba(201,168,76,0.3)',
+            }}>
+              <p style={{
+                color: '#C9A84C', fontSize: '0.55rem', letterSpacing: '0.3em',
+                textTransform: 'uppercase', fontFamily: "'Lato',sans-serif",
+                marginBottom: 12,
+              }}>
+                Groom's Family
+              </p>
+
+              <p className="font-serif text-xl" style={{ color: '#6B1B2A' }}>
+                Smt. Madamoni Padmavathi
+              </p>
+              <p style={{ color: '#8B6B50', fontSize: '0.8rem', marginBottom: 12, marginTop: 2 }}>
+                Mother of the Groom
+              </p>
+
+              <div className="gold-divider-thin" />
+
+              <p className="font-serif text-xl mt-3" style={{ color: '#6B1B2A' }}>
+                Sri Madamoni Shravan Kumar Mudhiraj
+              </p>
+              <p style={{ color: '#8B6B50', fontSize: '0.8rem', marginTop: 2 }}>
+                Father of the Groom · R/o. Hyderabad
+              </p>
+            </div>
           </div>
         </div>
       </div>

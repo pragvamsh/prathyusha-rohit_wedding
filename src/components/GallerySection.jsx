@@ -6,27 +6,29 @@ const CATEGORIES = ['All', 'Couple', 'Bride', 'Groom', 'Family', 'Ceremonies'];
 
 const GALLERY_ITEMS = [
   // ── Couple ───────────────────────────────────────────────
-  { key: 'coupleGallery1',        label: 'Together',           category: 'Couple',     span: 'col-span-2 row-span-2' },
-  { key: 'coupleGallery2',        label: 'Hand in Hand',       category: 'Couple',     span: '' },
-  { key: 'coupleGallery3',        label: 'Joy',                category: 'Couple',     span: '' },
-  { key: 'coupleGallery4',        label: 'Love Story',         category: 'Couple',     span: 'col-span-2' },
-  { key: 'coupleGallery5',        label: 'Forever',            category: 'Couple',     span: '' },
+  { key: 'coupleGallery1', label: 'Together', category: 'Couple', span: 'col-span-2 row-span-2' },
+  { key: 'coupleGallery2', label: 'Hand in Hand', category: 'Couple', span: '' },
+  { key: 'coupleGallery3', label: 'Joy', category: 'Couple', span: '' },
+  { key: 'coupleGallery4', label: 'Love Story', category: 'Couple', span: 'col-span-2' },
+  { key: 'coupleGallery5', label: 'Forever', category: 'Couple', span: '' },
 
   // ── Bride ────────────────────────────────────────────────
-  { key: 'brideGallery1',         label: 'The Bride',          category: 'Bride',      span: '' },
-  { key: 'brideGallery2',         label: 'Bridal Glow',        category: 'Bride',      span: '' },
+  { key: 'brideGallery1', label: 'The Bride', category: 'Bride', span: '' },
+  { key: 'brideGallery2', label: 'Bridal Glow', category: 'Bride', span: '' },
 
   // ── Groom ────────────────────────────────────────────────
-  { key: 'groomGallery1',         label: 'The Groom',          category: 'Groom',      span: '' },
-  { key: 'groomGallery2',         label: 'Dapper',             category: 'Groom',      span: '' },
+  { key: 'groomGallery1', label: 'The Groom', category: 'Groom', span: '' },
+  { key: 'groomGallery2', label: 'Dapper', category: 'Groom', span: '' },
 
   // ── Family ───────────────────────────────────────────────
-  { key: 'brideFamilyPhoto',      label: "Bride's Family",     category: 'Family',     span: '' },
-  { key: 'groomFamilyPhoto',      label: "Groom's Family",     category: 'Family',     span: '' },
+  { key: 'brideFamilyPhoto', label: "Bride's Family", category: 'Family', span: '' },
+  { key: 'groomFamilyPhoto', label: "Groom's Family", category: 'Family', span: '' },
 
   // ── Ceremonies ───────────────────────────────────────────
-  { key: 'mehendiSangeetGallery', label: 'Mehendi & Sangeet',  category: 'Ceremonies', span: 'col-span-2' },
-  { key: 'haldiGallery',          label: 'Haldi Celebration',  category: 'Ceremonies', span: 'col-span-2' },
+  { key: 'mehendiSangeetGallery',  label: 'Mehendi & Sangeet',   category: 'Ceremonies', span: 'col-span-2' },
+  { key: 'haldiGallery',           label: "Bride's Haldi",        category: 'Ceremonies', span: 'col-span-2' },
+  { key: 'rohitPellikodukuBackground', label: "Rohit's Pellikoduku", category: 'Ceremonies', span: 'col-span-2' },
+  { key: 'rohitHaldiBackground',   label: "Rohit's Haldi",        category: 'Ceremonies', span: 'col-span-2' },
 ];
 
 function GalleryImage({ src, alt, label, onClick, span }) {
@@ -82,16 +84,16 @@ function Lightbox({ images, startIndex, onClose }) {
   }, []);
 
   const item = images[current];
-  const src  = weddingImages[item.key];
+  const src = weddingImages[item.key];
 
   return (
     <div className="lightbox-backdrop" onClick={onClose}>
       <button onClick={onClose}
         style={{ position: 'absolute', top: 16, right: 16, background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: 8, cursor: 'pointer', borderRadius: '50%' }}
-        aria-label="Close"><X size={24}/></button>
+        aria-label="Close"><X size={24} /></button>
       <button onClick={e => { e.stopPropagation(); prev(); }}
         style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: 12, cursor: 'pointer', borderRadius: '50%' }}
-        aria-label="Previous"><ChevronLeft size={28}/></button>
+        aria-label="Previous"><ChevronLeft size={28} /></button>
 
       <div onClick={e => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '90vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {errored ? (
@@ -113,14 +115,14 @@ function Lightbox({ images, startIndex, onClose }) {
 
       <button onClick={e => { e.stopPropagation(); next(); }}
         style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: 12, cursor: 'pointer', borderRadius: '50%' }}
-        aria-label="Next"><ChevronRight size={28}/></button>
+        aria-label="Next"><ChevronRight size={28} /></button>
     </div>
   );
 }
 
 export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [lightboxIndex, setLightboxIndex]   = useState(null);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const filtered = activeCategory === 'All'
     ? GALLERY_ITEMS
@@ -134,7 +136,7 @@ export default function GallerySection() {
         <div className="section-header">
           <p className="section-label">Memories</p>
           <h2 className="section-title">Photo Gallery</h2>
-          <div className="gold-divider mt-4 mb-6"/>
+          <div className="gold-divider mt-4 mb-6" />
           <p style={{ color: '#8B6B50', fontSize: '0.85rem' }}>Click any photo to view full-size</p>
         </div>
 
